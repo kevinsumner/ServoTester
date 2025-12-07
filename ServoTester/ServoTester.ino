@@ -14,18 +14,18 @@ Servo myServo;  // create a servo object
 
 void setup() {
   gfx->begin();
-  gfx->fillScreen(BLACK);
+  gfx->fillScreen(RGB565_BLACK);
   gfx->setTextSize(2);
   gfx->setCursor(0, 0);
-  gfx->setTextColor(WHITE, RED);
+  gfx->setTextColor(RGB565_WHITE, RGB565_RED);
   gfx->print("Servo ");
-  gfx->setTextColor(WHITE, GREEN);
+  gfx->setTextColor(RGB565_WHITE, RGB565_GREEN);
   gfx->print("Tester ");
   gfx->setCursor(0, 24);
-  gfx->setTextColor(CYAN, BLACK);
+  gfx->setTextColor(RGB565_CYAN, RGB565_BLACK);
   gfx->println("Pulse\nWidth");
   gfx->setCursor(0, 64);
-  gfx->setTextColor(BLUE, BLACK);
+  gfx->setTextColor(RGB565_BLUE, RGB565_BLACK);
   gfx->println("Angle");
 
   myServo.attach(5);
@@ -49,7 +49,7 @@ void loop() {
   }
   if (newPosition != oldPosition) {
     gfx->setTextSize(4);
-    gfx->setTextColor(WHITE, BLACK);
+    gfx->setTextColor(RGB565_WHITE, RGB565_BLACK);
     gfx->setCursor(64, 24);
     if (newPosition < 1000) {
       gfx->print(" ");
@@ -58,7 +58,7 @@ void loop() {
 
     int angle = map(newPosition, MIN_PULSE_WIDTH, MAX_PULSE_WIDTH, 0, 180);
     gfx->setTextSize(2);
-    gfx->setTextColor(WHITE, BLACK);
+    gfx->setTextColor(RGB565_WHITE, RGB565_BLACK);
     gfx->setCursor(64, 64);
     gfx->print(angle);
     gfx->print("  ");
